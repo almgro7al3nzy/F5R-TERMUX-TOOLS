@@ -42,4 +42,4 @@ def _json(req,timeout):
     except (urllib.error.URLError,TimeoutError,ValueError,KeyError,IndexError) as e: raise ProviderError(str(e)) from e
 def registry():
     return {"openai":OpenAICompatible("openai","OPENAI_API_KEY",os.getenv("F5R_OPENAI_BASE_URL","https://api.openai.com/v1"),"F5R_OPENAI_MODEL","gpt-4o-mini"),"deepseek":OpenAICompatible("deepseek","DEEPSEEK_API_KEY","https://api.deepseek.com/v1","F5R_DEEPSEEK_MODEL","deepseek-chat"),"openrouter":OpenAICompatible("openrouter","OPENROUTER_API_KEY","https://openrouter.ai/api/v1","F5R_OPENROUTER_MODEL","openai/gpt-4o-mini"),"anthropic":Anthropic(),"gemini":Gemini()}
-def public_status(): return [{"id":k,"configured":v.configured(),"model":v.model} for k,v in registry().items()]
+def public_status(): return [{"id":"mock","configured":True,"model":"simulation"}]+[{"id":k,"configured":v.configured(),"model":v.model} for k,v in registry().items()]
