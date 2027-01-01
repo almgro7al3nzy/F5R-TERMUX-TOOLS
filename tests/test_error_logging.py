@@ -5,7 +5,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from app.core.error_logging import configure_error_logging, recent_errors, redact_secrets
+from app.core.error_logging import configure_error_logging, diagnose_error, recent_errors, redact_secrets
 
 
 class ErrorLoggingTests(unittest.TestCase):
@@ -29,6 +29,13 @@ class ErrorLoggingTests(unittest.TestCase):
             self.assertEqual(result["count"], 1)
             self.assertEqual(len(result["recent"]), 1)
             self.assertNotIn("private123", result["recent"][0]["message"])
+            self.assertIn("diagnosis", result["recent"][0])
+
+    def test_error_log_gets_local_non_executing_diagnosis(self):
+        result = diagnose_error("OSError: [Errno 98] Address already in use")
+        self.assertIn("ar", result)
+        self.assertIn("F5R_PORT=8766", result["en"])
+        self.assertIn("مستخدم", result["ar"])
 
     def test_limit_is_bounded(self):
         with tempfile.TemporaryDirectory() as temp:
