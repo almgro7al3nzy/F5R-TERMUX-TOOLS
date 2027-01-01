@@ -88,6 +88,9 @@ async function load() {
       [t().diag, diagnostics.implementation || "—"],
       ["Workspace", diagnostics.workspace || "—"],
       ["Free disk", format(diagnostics.disk_free_bytes)],
+      ["Android", diagnostics.is_android ? "Yes" : "No"],
+      ["Termux", diagnostics.is_termux ? "Yes" : "No"],
+      ["Shared storage", diagnostics.shared_storage_available ? "Available" : "Not detected"],
       ["Mode", "READ ONLY"]
     ];
     el("diagnostics").innerHTML = values.map(item =>
