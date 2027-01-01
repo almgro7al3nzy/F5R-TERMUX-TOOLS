@@ -20,7 +20,7 @@ class CouncilTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             store=CouncilStore(Path(d)/"c.sqlite3")
             sid=store.save("سؤال",{"synthesis":"نتيجة"})
-            self.assertEqual(store.get(sid)["messages"][1]["content"],"نتيجة")
+            self.assertEqual(store.get(sid)["messages"][1]["content"],"نتيجة")\n            store.append(sid,"متابعة",{"synthesis":"إجابة المتابعة"})\n            self.assertEqual(len(store.get(sid)["messages"]),4)\n            self.assertEqual(store.get(sid)["messages"][2]["content"],"متابعة")
     def test_text_attachment(self):
         data=base64.b64encode("مرحبا\\nF5R".encode()).decode()
         extracted=extract_attachment({"name":"note.txt","data":data})
