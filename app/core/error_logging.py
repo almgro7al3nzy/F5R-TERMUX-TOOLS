@@ -61,8 +61,13 @@ def configure_error_logging(log_dir: Path) -> None:
 
     for filename, level in (("f5r.log", logging.INFO), ("error.log", logging.ERROR)):
         marker = f"_f5r_{filename.replace('.', '_')}"
-        if any(getattr(handler, marker, False) for handler in root.handlers):
+        existing = next((handler for handler in root.handlers
+                         if getattr(handler, marker, False)), None)
+        if existing and Path(existing.baseFilename) == (log_dir / filename).resolve():
             continue
+        if existing:
+            root.removeHandler(existing)
+            existing.close()
         handler = SecureRotatingFileHandler(
             log_dir / filename, maxBytes=1_000_000, backupCount=3, encoding="utf-8"
         )
