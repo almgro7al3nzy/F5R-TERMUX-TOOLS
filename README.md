@@ -45,3 +45,18 @@ bash scripts/run.sh
 ## الحدود الحالية
 
 البث اللحظي للرموز، إلغاء الجولة أثناء التنفيذ، وخزنة مفاتيح مشفرة ليست ضمن هذه الدفعة. ملفات PDF المصورة وOCR غير مدعومة حالياً. المراجعة المتبادلة تضيف استدعاءات وقد تزيد التكلفة. تقييم التغطية لا يثبت صحة الإجابات. اختبارات CI لا تغني عن تجربة فعلية على جهاز Android المستخدم.
+
+
+## تشغيل Windows
+
+- ثبّت Python 3.10 أو أحدث من https://www.python.org/downloads/windows/ مع تفعيل خيار إضافته إلى PATH.
+- افتح PowerShell داخل مجلد المشروع، ثم نفّذ:
+
+\`\`\`powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install_windows.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\run_windows.ps1
+\`\`\`
+
+- افتح \`http://127.0.0.1:8765\` في المتصفح.
+- لإيقاف الخادم اضغط Ctrl+C في نافذة PowerShell.
+- يستخدم المشروع مكتبات Python القياسية في النواة؛ لا ينشئ البرنامج إعدادات بدء تشغيل تلقائي أو يغيّر جدار الحماية أو يفتح الخدمة على الشبكة.
