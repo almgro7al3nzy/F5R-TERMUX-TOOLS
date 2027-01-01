@@ -11,7 +11,7 @@ Live requests send the prompt to selected external providers. Do not submit conf
 ## Providers
 OpenAI, Anthropic, Google Gemini, DeepSeek and OpenRouter. Model overrides: F5R_OPENAI_MODEL, F5R_ANTHROPIC_MODEL, F5R_GEMINI_MODEL, F5R_DEEPSEEK_MODEL, F5R_OPENROUTER_MODEL. Optional OpenAI-compatible base URL: F5R_OPENAI_BASE_URL.
 
-## Known limitations in this increment
+## Attachments\nTXT, Markdown, CSV, JSON, DOCX and text-based PDF extraction are accepted up to 5 MB per file. DOCX is parsed locally; PDF extraction requires the optional `pypdf` package. Only extracted text is sent to selected providers in live mode, and the resulting prompt is saved in local session history. Scanned PDFs and image OCR are not supported yet.\n\n## Known limitations in this increment
 File uploads and extraction, token streaming, cancellation, encrypted credential vault, and a model-based independent judge are not implemented yet. Cross-review creates an additional call for each successful provider and may incur extra charges. Synthesis is deterministic and does not claim fact verification. Provider models, quotas and API formats can change.
 
 Open http://127.0.0.1:8765/council after starting F5R. Start with mock mode.
