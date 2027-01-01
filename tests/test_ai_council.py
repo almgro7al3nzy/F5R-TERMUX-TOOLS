@@ -10,13 +10,13 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(result["scorecard"]["agents_success"],1)
         self.assertIn("محاكاة",result["synthesis"])
     def test_mock_roles_are_distinct(self):
-        result=asyncio.run(Council().run("test",["mock","mock2"],"mock")) if False else asyncio.run(Council().run("test",["mock","openai"],"mock"))
+        result=asyncio.run(Council().run("test",["mock","openai"],"mock"))
         self.assertNotEqual(result["agents"][0]["role"],result["agents"][1]["role"])
     def test_rejects_empty_question(self):
         with self.assertRaises(ValueError): asyncio.run(Council().run(" ",["mock"],"mock"))
     def test_rejects_too_many_agents(self):
         with self.assertRaises(ValueError): asyncio.run(Council().run("x",["a","b","c","d","e"],"mock"))
-    def test_session_persistence(self):
+    def test_rejects_duplicate_providers(self):\n        with self.assertRaises(ValueError): asyncio.run(Council().run("x",["mock","mock"],"mock"))\n    def test_session_persistence(self):
         with tempfile.TemporaryDirectory() as d:
             store=CouncilStore(Path(d)/"c.sqlite3")
             sid=store.save("سؤال",{"synthesis":"نتيجة"})
