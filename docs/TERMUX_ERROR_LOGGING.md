@@ -14,6 +14,7 @@
 
 - Common API-key, password, bearer-token and provider-key patterns are redacted before log persistence.
 - The dashboard shows only the first line of each error record, not full tracebacks.
+- Common errors receive local, rule-based diagnostic hints (missing modules, storage permissions, occupied ports, full storage, SQLite locks, encoding, and network timeouts). Hints never execute commands or change settings.
 - Log files are local to the project. Do not upload them publicly; paths, device details, prompts or other private content may still appear in diagnostic context.
 - On filesystems that support POSIX permissions, log files are set to owner read/write (0600).
 - No log entry is used to execute a command or modify Android, Termux, router, or network settings.
