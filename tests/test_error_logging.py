@@ -1,5 +1,7 @@
 import logging
+import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -37,7 +39,8 @@ class ErrorLoggingTests(unittest.TestCase):
         root = logging.getLogger()
         previous_handlers = list(root.handlers)
         previous_level = root.level
-        previous_hook = __import__("sys").excepthook
+        previous_hook = sys.excepthook
+        previous_thread_hook = getattr(threading, "excepthook", None)
         try:
             with tempfile.TemporaryDirectory() as temp:
                 configure_error_logging(Path(temp))
@@ -48,6 +51,8 @@ class ErrorLoggingTests(unittest.TestCase):
                 data = Path(temp, "error.log").read_text(encoding="utf-8")
                 self.assertIn("[REDACTED]", data)
                 self.assertNotIn("do-not-store", data)
+                if Path(temp, "error.log").stat().st_mode & 0o777:
+                    self.assertEqual(Path(temp, "error.log").stat().st_mode & 0o777, 0o600)
         finally:
             for handler in list(root.handlers):
                 if handler not in previous_handlers and (
@@ -57,7 +62,9 @@ class ErrorLoggingTests(unittest.TestCase):
                     root.removeHandler(handler)
                     handler.close()
             root.setLevel(previous_level)
-            __import__("sys").excepthook = previous_hook
+            sys.excepthook = previous_hook
+            if previous_thread_hook is not None:
+                threading.excepthook = previous_thread_hook
 
 
 if __name__ == "__main__":
