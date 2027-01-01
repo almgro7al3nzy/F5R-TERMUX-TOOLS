@@ -30,4 +30,4 @@ class CouncilStore:
         with self.connect() as c:
             s=c.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
             if not s:return None
-            return {"session":dict(s),"messages":[dict(x) for x in c.execute("SELECT role,content,metadata,created_at FROM messages WHERE session_id=? ORDER BY created_at,id",(sid,))]}
+            return {"session":dict(s),"messages":[dict(x) for x in c.execute("SELECT role,content,metadata,created_at FROM messages WHERE session_id=? ORDER BY rowid",(sid,))]}
