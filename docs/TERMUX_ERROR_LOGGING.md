@@ -2,13 +2,13 @@
 
 ## Runtime behavior
 
-- Logs are created under the project-local \`logs/\` directory.
-- \`f5r.log\` records normal application activity and warnings.
-- \`error.log\` records errors and uncaught exceptions.
+- Logs are created under the project-local `logs/` directory.
+- `f5r.log` records normal application activity and warnings.
+- `error.log` records errors and uncaught exceptions.
 - Both files rotate at approximately 1 MB and retain up to three older files.
 - The application installs main-thread and worker-thread exception hooks.
 - HTTP request failures are logged by the local server.
-- The dashboard reads a redacted summary from the project's own \`logs/error.log\` files at \`/api/errors\`.
+- The dashboard reads a redacted summary from the project's own `logs/error.log` files at `/api/errors`.
 
 ## Privacy and safety
 
@@ -21,16 +21,16 @@
 
 ## Termux setup
 
-\`\`\`bash
+```bash
 pkg update
 pkg install python git
 cd /sdcard/TOOLS/public/F5R_TERMUX_TOOLS
 git pull --ff-only origin main
 bash scripts/install.sh
 bash scripts/run.sh
-\`\`\`
+```
 
-Open \`http://127.0.0.1:8765\` in the phone browser. The dashboard's **سجل الأخطاء التلقائي** section shows recent error summaries. The raw local file is \`logs/error.log\`.
+Open `http://127.0.0.1:8765` in the phone browser. The dashboard's **سجل الأخطاء التلقائي** section shows recent error summaries. The raw local file is `logs/error.log`.
 
 ## Safe diagnostic handoff
 
