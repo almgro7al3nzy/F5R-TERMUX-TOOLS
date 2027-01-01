@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 from app.modules.diagnostics import collect_diagnostics
 from app.modules.projects import ProjectManager
 from app.ai_council.api import CouncilRoutes
+from app.modules.social_analytics import import_csv, compare_snapshots
 
 def serve(settings, store):
     manager = ProjectManager(settings.workspace or settings.root / "workspace", store)
@@ -32,10 +33,12 @@ def serve(settings, store):
             elif path in ("/", "/index.html"): self.static_file("index.html", "text/html")
             elif path == "/app.js": self.static_file("app.js", "text/javascript")
             elif path == "/styles.css": self.static_file("styles.css", "text/css")
+            elif path == "/social": self.static_file("social.html", "text/html")
+            elif path == "/social.js": self.static_file("social.js", "text/javascript")
             else: self.send_json({"error": "Not found"}, 404)
 
         def static_file(self, filename, content_type):
-            allowed = {"index.html", "app.js", "styles.css", "council.html", "council.js", "council.css"}
+            allowed = {"index.html", "app.js", "styles.css", "council.html", "council.js", "council.css", "social.html", "social.js"}
             if filename not in allowed:
                 self.send_json({"error": "Not found"}, 404); return
             file = static_dir / filename
@@ -56,6 +59,9 @@ def serve(settings, store):
                 if length < 2 or length > 7 * 1024 * 1024: raise ValueError("Invalid request size.")
                 payload = json.loads(self.rfile.read(length).decode("utf-8"))
                 if council.post(self, path, payload): return
+                if path == "/api/social/analyze":
+                    if not isinstance(payload, dict) or not isinstance(payload.get("csv"), str): raise ValueError("CSV content is required")
+                    self.send_json({"results": compare_snapshots(import_csv(payload["csv"]))}); return
                 if path != "/api/projects": self.send_json({"error": "Not found"}, 404); return
                 if not isinstance(payload, dict) or not isinstance(payload.get("name"), str): raise ValueError("Project name is required.")
                 self.send_json({"ok": True, "project": manager.create(payload["name"])}, 201)
