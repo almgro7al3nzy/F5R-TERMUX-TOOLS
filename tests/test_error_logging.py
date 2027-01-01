@@ -44,6 +44,11 @@ class ErrorLoggingTests(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as temp:
                 configure_error_logging(Path(temp))
+                configure_error_logging(Path(temp))
+                managed = [handler for handler in root.handlers
+                           if getattr(handler, "_f5r_f5r_log", False)
+                           or getattr(handler, "_f5r_error_log", False)]
+                self.assertEqual(len(managed), 2)
                 logging.getLogger("f5r.test").error("password=do-not-store")
                 for handler in root.handlers:
                     if getattr(handler, "_f5r_error_log", False):
@@ -51,6 +56,11 @@ class ErrorLoggingTests(unittest.TestCase):
                 data = Path(temp, "error.log").read_text(encoding="utf-8")
                 self.assertIn("[REDACTED]", data)
                 self.assertNotIn("do-not-store", data)
+                logging.getLogger("f5r.test").error("R" * 1_000_100)
+                for handler in root.handlers:
+                    if getattr(handler, "_f5r_error_log", False):
+                        handler.flush()
+                self.assertTrue(Path(temp, "error.log.1").exists())
         finally:
             for handler in list(root.handlers):
                 if handler not in previous_handlers and (
