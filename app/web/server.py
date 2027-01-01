@@ -98,18 +98,18 @@ def serve(settings, store):
             except FileExistsError as exc:
                 self.send_json({"error": str(exc)}, 409)
             except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-                logger.warning("Rejected HTTP request path=%s: %s", path, exc)
+                logger.warning("Rejected HTTP request: %s", exc)
                 self.send_json({"error": str(exc)}, 400)
             except Exception:
-                logger.exception("Unhandled POST request failure path=%s", path)
+                logger.exception("Unhandled POST request failure")
                 self.send_json({"error": "Internal server error"}, 500)
 
         def log_message(self, fmt, *args):
-            logger.info("client=%s %s", self.client_address[0], fmt % args)
+            logger.info("HTTP request completed")
 
     class F5RHTTPServer(ThreadingHTTPServer):
         def handle_error(self, request, client_address):
-            logger.exception("Unhandled HTTP handler exception from %s", client_address[0])
+            logger.exception("Unhandled HTTP handler exception")
 
     httpd = F5RHTTPServer((settings.host, settings.port), Handler)
     try:
