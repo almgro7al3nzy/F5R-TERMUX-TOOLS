@@ -24,6 +24,20 @@ def redact_secrets(value: object) -> str:
     return _PROVIDER_KEY.sub("[REDACTED_KEY]", text)
 
 
+def _secure_file(path: Path) -> None:
+    try:
+        path.chmod(0o600)
+    except OSError:
+        pass
+
+
+class SecureRotatingFileHandler(logging.handlers.RotatingFileHandler):
+    def _open(self):
+        stream = super()._open()
+        _secure_file(Path(self.baseFilename))
+        return stream
+
+
 class RedactingFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         clone = logging.makeLogRecord(record.__dict__.copy())
@@ -33,13 +47,6 @@ class RedactingFormatter(logging.Formatter):
 
     def formatException(self, exc_info) -> str:
         return redact_secrets(super().formatException(exc_info))
-
-
-def _secure_file(path: Path) -> None:
-    try:
-        path.chmod(0o600)
-    except OSError:
-        pass
 
 
 def configure_error_logging(log_dir: Path) -> None:
@@ -56,15 +63,13 @@ def configure_error_logging(log_dir: Path) -> None:
         marker = f"_f5r_{filename.replace('.', '_')}"
         if any(getattr(handler, marker, False) for handler in root.handlers):
             continue
-        path = log_dir / filename
-        handler = logging.handlers.RotatingFileHandler(
-            path, maxBytes=1_000_000, backupCount=3, encoding="utf-8", delay=True
+        handler = SecureRotatingFileHandler(
+            log_dir / filename, maxBytes=1_000_000, backupCount=3, encoding="utf-8"
         )
         handler.setLevel(level)
         handler.setFormatter(formatter)
         setattr(handler, marker, True)
         root.addHandler(handler)
-        _secure_file(path)
 
     def main_exception_hook(exc_type, exc_value, exc_tb):
         if issubclass(exc_type, KeyboardInterrupt):
