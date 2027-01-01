@@ -12,10 +12,10 @@ class SocialAnalyticsTests(unittest.TestCase):
         self.assertEqual(result["views_delta"],50)
         self.assertEqual(result["views_change_percent"],50.0)
     def test_csv_import(self):
-        rows=import_csv("post_id,captured_at,views,likes,comments\\np1,2027-01-01,100,10,2")
+        rows=import_csv("post_id,captured_at,views,likes,comments\np1,2027-01-01,100,10,2")
         self.assertEqual(len(rows),1)
     def test_negative_values_rejected(self):
         with self.assertRaises(ValueError): PostSnapshot("p1","t",-1,0,0)
     def test_missing_csv_columns_rejected(self):
-        with self.assertRaises(ValueError): import_csv("id,views\\np1,4")
+        with self.assertRaises(ValueError): import_csv("id,views\np1,4")
 if __name__=="__main__": unittest.main()
