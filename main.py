@@ -24,9 +24,10 @@ def main() -> int:
         language=args.language,
         workspace=(root / args.workspace).resolve(),
     )
-    settings.prepare()
+    settings.logs_dir.mkdir(parents=True, exist_ok=True)
     configure_error_logging(settings.logs_dir)
     logger = logging.getLogger("f5r")
+    settings.prepare()
     logger.info("Starting F5R on %s:%s (language=%s)", settings.host, settings.port, settings.language)
     store = Store(settings.data_dir / "f5r.sqlite3")
     store.initialize()
@@ -41,7 +42,7 @@ def main() -> int:
         print("\nF5R TERMUX TOOLS stopped.")
     except Exception:
         logger.exception("Fatal application error")
-        raise
+        return 1
     return 0
 
 
