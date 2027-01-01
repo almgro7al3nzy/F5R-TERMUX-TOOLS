@@ -1,0 +1,22 @@
+
+# Security
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secrets*
+
+# Local data
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Private backups
+backups/*
+!backups/.gitkeep
