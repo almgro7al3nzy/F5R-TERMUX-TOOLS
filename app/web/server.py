@@ -53,7 +53,7 @@ def serve(settings, store):
             path = urlparse(self.path).path
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if length < 2 or length > 24576: raise ValueError("Invalid request size.")
+                if length < 2 or length > 7 * 1024 * 1024: raise ValueError("Invalid request size.")
                 payload = json.loads(self.rfile.read(length).decode("utf-8"))
                 if council.post(self, path, payload): return
                 if path != "/api/projects": self.send_json({"error": "Not found"}, 404); return
