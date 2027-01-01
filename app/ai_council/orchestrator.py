@@ -20,7 +20,7 @@ class Council:
         tasks=[]
         for i, provider in enumerate(providers):
             role, instruction=ROLES[i % len(ROLES)]
-            tasks.append(self._mock(provider, question, role, instruction) if mode=="mock" else self._live(provider, question, role, instruction) if mode=="live" else None)
+            tasks.append((lambda p=provider, q=question, r=role, i=instruction: self._mock(p, q, r, i)) if mode=="mock" else self._live(provider, question, role, instruction) if mode=="live" else None)
         if any(task is None for task in tasks): raise ValueError("وضع التشغيل غير صالح")
         results=await asyncio.gather(*(asyncio.to_thread(task) if mode=="mock" else task for task in tasks))
         good=[r for r in results if r.status=="success"]
