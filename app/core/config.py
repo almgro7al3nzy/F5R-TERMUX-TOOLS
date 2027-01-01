@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from ipaddress import ip_address
 from pathlib import Path
 
+
 @dataclass(frozen=True)
 class Settings:
     root: Path
@@ -16,6 +17,12 @@ class Settings:
     def logs_dir(self): return self.root / "logs"
     @property
     def backups_dir(self): return self.root / "backups"
+    @property
+    def render_dir(self): return self.root / "renders"
+    @property
+    def cache_dir(self): return self.root / "cache"
+    @property
+    def exports_dir(self): return self.root / "exports"
 
     def prepare(self):
         if not 1 <= self.port <= 65535:
@@ -32,6 +39,8 @@ class Settings:
                 if "Only loopback" in str(exc):
                     raise
                 raise ValueError("Only 127.0.0.1, ::1 or localhost is allowed") from exc
-        for path in (self.data_dir, self.logs_dir, self.backups_dir,
-                     self.workspace or self.root / "workspace"):
+        for path in (
+            self.data_dir, self.logs_dir, self.backups_dir, self.render_dir,
+            self.cache_dir, self.exports_dir, self.workspace or self.root / "workspace",
+        ):
             path.mkdir(parents=True, exist_ok=True)

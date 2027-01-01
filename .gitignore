@@ -1,5 +1,4 @@
-
-# Security
+﻿# Security
 .env
 .env.*
 !.env.example
@@ -8,7 +7,17 @@
 *credentials*
 *secrets*
 
-# Local data
+# Runtime data and generated outputs (created by Settings.prepare)
+data/
+logs/
+backups/
+workspace/
+renders/
+cache/
+exports/
+legacy/
+
+# Python
 .venv/
 __pycache__/
 *.pyc
@@ -16,7 +25,3 @@ __pycache__/
 *.sqlite
 *.sqlite3
 *.log
-
-# Private backups
-backups/*
-!backups/.gitkeep

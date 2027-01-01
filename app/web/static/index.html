@@ -1,7 +1,118 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>F5R TERMUX TOOLS</title><link rel="stylesheet" href="/styles.css"></head>
-<body><header><div class="brand"><b>F5R</b><span><strong>F5R TERMUX TOOLS</strong><small id="subtitle">إدارة المشاريع والتشخيص المحلي</small></span></div><button id="lang">EN</button></header>
-<main><section class="hero"><p>LOCAL DEVELOPMENT CENTER</p><h1 id="title">مركز أدوات F5R</h1><span id="intro">بيئة محلية لإدارة مشاريعك وفحص النظام بأمان.</span><p><a href="/council" style="display:inline-block;margin-top:16px;padding:12px 18px;border-radius:10px;background:#59d5bd;color:#06231e;text-decoration:none;font-weight:800">✦ فتح F5R AI COUNCIL</a> <a href="/social" style="display:inline-block;margin-top:16px;padding:12px 18px;border-radius:10px;background:#263a56;color:#e8f3ff;text-decoration:none;font-weight:800">📊 Social Insights</a></p></section>
-<section class="stats"><article><small id="pLabel">المشاريع</small><strong id="count">0</strong></article><article><small id="pyLabel">إصدار Python</small><strong id="python">—</strong></article><article><small id="osLabel">المنصة</small><strong id="os">—</strong></article></section>
-<section class="panel"><div class="heading"><h2 id="projectsTitle">المشاريع</h2><button class="secondary" id="refresh">تحديث</button></div><form id="form"><input id="name" maxlength="60" required placeholder="اسم المشروع"><button id="create">＋ إنشاء مشروع</button></form><p id="feedback" aria-live="polite"></p><div id="projects"></div></section>
-<section class="panel"><div class="heading"><h2 id="diagTitle">تشخيص البيئة</h2><span class="tag">READ ONLY</span></div><div id="diagnostics" class="grid"></div></section><section class="panel"><h2 id="eventsTitle">آخر الأحداث</h2><div id="events"></div></section><footer>F5R TERMUX TOOLS • Local-first • v0.2.0</footer></main><script src="/app.js" defer></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="F5R Enterprise — Local-first desktop-style workspace for Android and Windows">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<title>F5R ENTERPRISE</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="F5R Home"><span class="brand-mark">F5R</span><span><b>F5R</b><small>ENTERPRISE CENTER</small></span></a>
+  <div class="side-label" id="workspaceLabel">مساحة العمل</div>
+  <nav class="side-nav">
+    <a class="nav-link active" href="#dashboard"><span>⌂</span><b id="navDashboard">لوحة التحكم</b></a>
+    <a class="nav-link" href="/council"><span>✦</span><b id="navCouncil">مجلس الذكاء الاصطناعي</b></a>
+    <a class="nav-link" href="/social"><span>◫</span><b id="navSocial">تحليلات التواصل</b></a>
+    <a class="nav-link" href="#network"><span>⇄</span><b id="navNetwork">الاتصال والبروكسي</b></a>
+    <a class="nav-link" href="#diagnostics"><span>⌁</span><b id="navDiagnostics">تشخيص النظام</b></a>
+    <a class="nav-link" href="#logs"><span>▤</span><b id="navLogs">السجلات والأخطاء</b></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="local-pill"><i></i><span id="localLabel">يعمل محلياً</span></div>
+    <small>F5R • v0.3.0</small>
+  </div>
+</aside>
+<div class="main-shell">
+<header class="topbar">
+  <div class="crumb"><span>F5R</span><span class="crumb-sep">/</span><b id="pageName">لوحة التحكم</b></div>
+  <div class="top-actions">
+    <span class="status-chip"><i></i><span id="runtimeStatus">الخادم المحلي نشط</span></span>
+    <button class="icon-btn" id="refresh" title="Refresh" aria-label="Refresh">⟳</button>
+    <button class="lang-btn" id="lang">EN</button>
+  </div>
+</header>
+<main id="dashboard" class="content">
+  <section class="welcome">
+    <div class="welcome-copy">
+      <span class="eyebrow" id="eyebrow">LOCAL-FIRST • PRIVATE WORKSPACE</span>
+      <h1 id="title">مركز عمليات F5R</h1>
+      <p id="intro">بيئة موحدة لإدارة المشاريع والتحليل والتشخيص، مع معالجة محلية وتقليل الاعتماد على الخدمات الخارجية.</p>
+      <div class="welcome-actions">
+        <a class="primary-link" href="/council">✦ <span id="openCouncil">فتح مجلس الذكاء الاصطناعي</span></a>
+        <a class="ghost-link" href="/social">◫ <span id="openSocial">تحليلات التواصل</span></a>
+      </div>
+    </div>
+    <div class="welcome-emblem"><div class="emblem-ring"><span>F5R</span><small>INTELLIGENCE</small></div></div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span id="pLabel">المشاريع</span><span class="stat-icon">▦</span></div><strong id="count">0</strong><small id="projectsCaption">مساحات العمل المحلية</small></article>
+    <article class="stat-card"><div class="stat-top"><span id="pyLabel">إصدار Python</span><span class="stat-icon">⌘</span></div><strong id="python">—</strong><small id="pythonCaption">بيئة التنفيذ الحالية</small></article>
+    <article class="stat-card"><div class="stat-top"><span id="osLabel">المنصة</span><span class="stat-icon">▣</span></div><strong id="os">—</strong><small id="osCaption">الجهاز الذي يعالج المهام</small></article>
+    <article class="stat-card"><div class="stat-top"><span id="diskLabel">المساحة المتاحة</span><span class="stat-icon">◴</span></div><strong id="disk">—</strong><small id="diskCaption">مساحة تخزين حرة</small></article>
+  </section>
+
+  <section class="section-grid">
+    <section class="panel project-panel">
+      <div class="panel-head"><div><span class="eyebrow" id="managementTag">MANAGEMENT</span><h2 id="projectsTitle">إدارة المشاريع</h2></div><span class="panel-symbol">▦</span></div>
+      <form id="form" class="project-form"><input id="name" maxlength="60" required placeholder="اسم المشروع"><button id="create" type="submit">＋ إنشاء مشروع</button></form>
+      <p id="feedback" aria-live="polite"></p><div id="projects" class="project-list"></div>
+    </section>
+    <section class="panel compute-panel">
+      <div class="panel-head"><div><span class="eyebrow">LOCAL COMPUTE</span><h2 id="computeTitle">المعالجة المحلية</h2></div><span class="panel-symbol">◈</span></div>
+      <p id="computeIntro">المعالجة والتحليلات الأساسية تعمل على الجهاز الذي يستضيف F5R، دون استهلاك أرصدة الذكاء الاصطناعي الخارجية.</p>
+      <div class="compute-row"><span id="computeHostLabel">جهاز التنفيذ</span><b id="computeHost">—</b></div>
+      <div class="compute-row"><span id="computeModeLabel">وضع التشغيل</span><b class="good" id="computeMode">محلي / قراءة فقط</b></div>
+      <div class="compute-row"><span id="computeAiLabel">الخدمات الخارجية</span><b id="computeAi">اختيارية</b></div>
+      <div class="compute-note" id="computeNote">ملاحظة: تشغيل نماذج لغوية محلية أو رندر فيديو/صور متقدم يحتاج إلى محركات وموارد إضافية غير مثبتة تلقائياً.</div>
+    </section>
+  </section>
+
+  <section id="network" class="panel network-panel">
+    <div class="panel-head"><div><span class="eyebrow">CONNECTIVITY CONTROL</span><h2 id="networkTitle">إدارة الاتصال وPsiphon</h2></div><span class="panel-symbol">⇄</span></div>
+    <p class="panel-desc" id="networkDesc">استخدم بروكسي Psiphon المحلي لتوجيه اتصالات F5R الخارجية فقط. لا يغيّر التطبيق إعدادات البروكسي العامة في Windows.</p>
+    <div class="proxy-grid">
+      <div class="proxy-status">
+        <div class="status-heading"><span id="psiphonLabel">حالة Psiphon</span><b id="psiphonState" class="state-badge">جارٍ الفحص</b></div>
+        <div class="proxy-meta"><span id="proxyLabel">عنوان البروكسي</span><b id="proxyAddress">—</b></div>
+        <div class="proxy-meta"><span id="proxyScopeLabel">نطاق التطبيق</span><b id="proxyScope">F5R فقط</b></div>
+        <div class="proxy-actions"><button id="startPsiphon" type="button">▶ تشغيل Psiphon</button><button id="testProxy" class="secondary-btn" type="button">اختبار الاتصال</button></div>
+        <p id="proxyFeedback" aria-live="polite"></p>
+      </div>
+      <div class="proxy-settings">
+        <label class="switch-row"><span><b id="enableProxyLabel">استخدام البروكسي</b><small id="enableProxyHint">توجيه طلبات F5R عبر البروكسي النشط</small></span><input id="proxyEnabled" type="checkbox"></label>
+        <label class="switch-row"><span><b id="autoPsiphonLabel">تشغيل Psiphon تلقائياً</b><small id="autoPsiphonHint">تشغيله عند بدء F5R في Windows إذا كان التوقيع صالحاً</small></span><input id="autoPsiphon" type="checkbox"></label>
+        <label class="field-label" for="proxyUrl" id="manualProxyLabel">بروكسي يدوي (اختياري)</label>
+        <input id="proxyUrl" class="proxy-input" type="url" placeholder="http://127.0.0.1:8080" autocomplete="off">
+        <button id="saveProxy" type="button" class="save-btn">حفظ إعدادات الاتصال</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostics" class="panel">
+    <div class="panel-head"><div><span class="eyebrow">SYSTEM OVERVIEW</span><h2 id="diagTitle">تشخيص النظام</h2></div><span class="read-only">READ ONLY</span></div>
+    <div id="diagnostics" class="diagnostic-grid"></div>
+  </section>
+
+  <section id="logs" class="section-grid">
+    <section class="panel">
+      <div class="panel-head"><div><span class="eyebrow">ACTIVITY</span><h2 id="eventsTitle">آخر الأحداث</h2></div></div><div id="events"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><span class="eyebrow">AUTO MONITOR</span><h2 id="errorsTitle">سجل الأخطاء التلقائي</h2></div><span class="read-only" id="errorCount">0</span></div>
+      <p class="panel-desc" id="errorsHint">تُعرض رسائل الأخطاء بعد تنقية البيانات الحساسة.</p><div id="errorEvents" aria-live="polite"></div>
+    </section>
+  </section>
+  <footer>F5R ENTERPRISE • LOCAL-FIRST • ANDROID + WINDOWS</footer>
+</main>
+</div>
+</div>
+<div id="installBanner" class="install-banner" hidden><span id="installText">ثبّت F5R كتطبيق على جهازك</span><button id="installApp">تثبيت</button><button id="dismissInstall" aria-label="Dismiss">×</button></div>
+<script src="/app.js" defer></script>
+</body></html>
