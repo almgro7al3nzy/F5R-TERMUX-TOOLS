@@ -2,6 +2,7 @@ import asyncio
 from .orchestrator import Council
 from .providers import public_status
 from .storage import CouncilStore
+from .attachments import extract_attachment
 class CouncilRoutes:
     def __init__(self,settings): self.store=CouncilStore(settings.data_dir/"ai_council.sqlite3"); self.council=Council()
     def get(self,h,path):
@@ -19,6 +20,8 @@ class CouncilRoutes:
             if not isinstance(payload,dict): raise ValueError("Invalid payload")
             q=payload.get("question",""); ps=payload.get("providers",["mock"])
             if not isinstance(q,str) or not isinstance(ps,list) or any(not isinstance(x,str) for x in ps): raise ValueError("Invalid question or provider list")
+            document=extract_attachment(payload.get("attachment"))
+            if document: q=(q+"\\n\\n"+document).strip()
             result=asyncio.run(self.council.run(q,ps,payload.get("mode","mock"),bool(payload.get("cross_review",False))))
             result["session_id"]=self.store.save(q,result); h.send_json(result)
         except ValueError as e: h.send_json({"error":str(e)},400)
