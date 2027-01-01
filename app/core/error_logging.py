@@ -94,6 +94,42 @@ def configure_error_logging(log_dir: Path) -> None:
         threading.excepthook = thread_exception_hook
 
 
+
+def diagnose_error(message: str) -> dict:
+    """Return safe, non-executing hints for common Termux/Python failures."""
+    value = message.lower()
+    rules = (
+        (("modulenotfounderror", "no module named"),
+         "مكتبة Python مفقودة؛ راجع اعتماديات المشروع وبيئة Python الحالية.",
+         "A Python module is missing; check the project's declared dependencies and active Python environment."),
+        (("permissionerror", "permission denied"),
+         "رفض صلاحية الوصول؛ افحص أذونات التخزين، وجرّب وضع ملفات التشغيل داخل مجلد Termux الخاص.",
+         "Access was denied; check storage permissions and consider running from Termux's private home directory."),
+        (("address already in use", "errno 98"),
+         "المنفذ مستخدم؛ شغّل التطبيق بمنفذ بديل مثل F5R_PORT=8766.",
+         "The port is already in use; try another port, for example F5R_PORT=8766."),
+        (("no space left on device",),
+         "مساحة التخزين غير كافية؛ حرّر مساحة قبل إعادة المحاولة.",
+         "Storage is full; free space before retrying."),
+        (("database is locked", "sqlite3.operationalerror"),
+         "قاعدة SQLite مشغولة؛ تأكد من عدم تشغيل نسختين وخذ نسخة احتياطية قبل أي إصلاح.",
+         "SQLite is busy; check for duplicate app instances and back up the database before attempting repairs."),
+        (("unicodedecodeerror", "unicodeencodeerror"),
+         "مشكلة ترميز نص؛ تحقق من أن الملف محفوظ بترميز UTF-8.",
+         "Text encoding failed; verify that the input file is UTF-8."),
+        (("connectionerror", "timed out", "timeout"),
+         "فشل اتصال أو انتهت المهلة؛ افحص الشبكة وحالة المزود دون إعادة إرسال الطلبات تلقائياً.",
+         "A connection failed or timed out; check the network and provider status without automatically retrying requests."),
+    )
+    for markers, arabic, english in rules:
+        if any(marker in value for marker in markers):
+            return {"ar": arabic, "en": english}
+    return {
+        "ar": "لا يوجد تشخيص آلي موثوق لهذا النمط؛ راجع تفاصيل السجل قبل اتخاذ إجراء.",
+        "en": "No reliable automatic diagnosis is available for this pattern; review the log before taking action.",
+    }
+
+
 def recent_errors(log_dir: Path, limit: int = 20) -> dict:
     """Read rotated error logs; expose concise redacted messages, never tracebacks."""
     safe_limit = max(1, min(int(limit), 50))
@@ -115,6 +151,7 @@ def recent_errors(log_dir: Path, limit: int = 20) -> dict:
                 "timestamp": timestamp,
                 "level": level,
                 "message": redact_secrets(message)[:240],
+                "diagnosis": diagnose_error(message),
             })
     entries.sort(key=lambda item: item["timestamp"], reverse=True)
     return {
