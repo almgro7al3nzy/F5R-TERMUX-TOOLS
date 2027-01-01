@@ -31,9 +31,9 @@ class Gemini:
     def complete(self,prompt,system,timeout=45):
         key=os.getenv("GEMINI_API_KEY")
         if not key: raise ProviderError("API key is not configured")
-        url="https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent?key="+key
+        url="https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent"
         data=json.dumps({"systemInstruction":{"parts":[{"text":system}]},"contents":[{"parts":[{"text":prompt}]}]}).encode()
-        req=urllib.request.Request(url,data=data,headers={"content-type":"application/json"})
+        req=urllib.request.Request(url,data=data,headers={"content-type":"application/json","x-goog-api-key":key})
         return _json(req,timeout)["candidates"][0]["content"]["parts"][0]["text"]
 def _json(req,timeout):
     try:
