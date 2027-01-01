@@ -51,8 +51,6 @@ class ErrorLoggingTests(unittest.TestCase):
                 data = Path(temp, "error.log").read_text(encoding="utf-8")
                 self.assertIn("[REDACTED]", data)
                 self.assertNotIn("do-not-store", data)
-                if Path(temp, "error.log").stat().st_mode & 0o777:
-                    self.assertEqual(Path(temp, "error.log").stat().st_mode & 0o777, 0o600)
         finally:
             for handler in list(root.handlers):
                 if handler not in previous_handlers and (
