@@ -48,8 +48,8 @@ class ErrorLoggingTests(unittest.TestCase):
         previous_level = root.level
         previous_hook = sys.excepthook
         previous_thread_hook = getattr(threading, "excepthook", None)
-        try:
-            with tempfile.TemporaryDirectory() as temp:
+        with tempfile.TemporaryDirectory() as temp:
+            try:
                 configure_error_logging(Path(temp))
                 configure_error_logging(Path(temp))
                 managed = [handler for handler in root.handlers
@@ -57,29 +57,28 @@ class ErrorLoggingTests(unittest.TestCase):
                            or getattr(handler, "_f5r_error_log", False)]
                 self.assertEqual(len(managed), 2)
                 logging.getLogger("f5r.test").error("password=do-not-store")
-                for handler in root.handlers:
-                    if getattr(handler, "_f5r_error_log", False):
-                        handler.flush()
+                for handler in managed:
+                    handler.flush()
                 data = Path(temp, "error.log").read_text(encoding="utf-8")
                 self.assertIn("[REDACTED]", data)
                 self.assertNotIn("do-not-store", data)
                 logging.getLogger("f5r.test").error("R" * 1_000_100)
-                for handler in root.handlers:
-                    if getattr(handler, "_f5r_error_log", False):
-                        handler.flush()
+                for handler in managed:
+                    handler.flush()
                 self.assertTrue(Path(temp, "error.log.1").exists())
-        finally:
-            for handler in list(root.handlers):
-                if handler not in previous_handlers and (
-                    getattr(handler, "_f5r_f5r_log", False)
-                    or getattr(handler, "_f5r_error_log", False)
-                ):
-                    root.removeHandler(handler)
-                    handler.close()
-            root.setLevel(previous_level)
-            sys.excepthook = previous_hook
-            if previous_thread_hook is not None:
-                threading.excepthook = previous_thread_hook
+            finally:
+                for handler in list(root.handlers):
+                    if handler not in previous_handlers and (
+                        getattr(handler, "_f5r_f5r_log", False)
+                        or getattr(handler, "_f5r_error_log", False)
+                    ):
+                        root.removeHandler(handler)
+                        handler.flush()
+                        handler.close()
+                root.setLevel(previous_level)
+                sys.excepthook = previous_hook
+                if previous_thread_hook is not None:
+                    threading.excepthook = previous_thread_hook
 
 
 if __name__ == "__main__":

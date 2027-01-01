@@ -15,7 +15,7 @@ if (Get-Command py -ErrorAction SilentlyContinue) {
 & $Python @PythonPrefix -c "import sys; print('Python', sys.version.split()[0]); raise SystemExit(0 if sys.version_info >= (3,10) else 'Python 3.10+ required')"
 if ($LASTEXITCODE -ne 0) { throw "Python version check failed." }
 
-New-Item -ItemType Directory -Force -Path "data","logs","backups","workspace" | Out-Null
+New-Item -ItemType Directory -Force -Path "data","logs","backups","workspace","renders","cache","exports" | Out-Null
 & $Python @PythonPrefix -m compileall -q app main.py
 if ($LASTEXITCODE -ne 0) { throw "Python compilation failed." }
 
