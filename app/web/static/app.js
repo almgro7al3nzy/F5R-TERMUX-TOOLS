@@ -104,11 +104,13 @@ async function load() {
     ).join("") || "—";
 
     el("errorCount").textContent = String(errors.count || 0);
-    el("errorEvents").innerHTML = (errors.recent || []).map(error =>
-      '<div class="item"><b>' + esc(error.level) + '</b> ' +
-      esc(error.message) + '<small>' + esc(error.timestamp) +
-      '</small></div>'
-    ).join("") || '<div class="empty">' + t().noErrors + '</div>';
+    el("errorEvents").innerHTML = (errors.recent || []).map(error => {
+      const diagnosis = error.diagnosis && error.diagnosis[lang]
+        ? '<small>' + esc(error.diagnosis[lang]) + '</small>' : "";
+      return '<div class="item"><b>' + esc(error.level) + '</b> ' +
+        esc(error.message) + '<small>' + esc(error.timestamp) +
+        '</small>' + diagnosis + '</div>';
+    }).join("") || '<div class="empty">' + t().noErrors + '</div>';
   } catch (error) {
     el("feedback").textContent = error.message;
   }
