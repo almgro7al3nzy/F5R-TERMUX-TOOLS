@@ -1,0 +1,6 @@
+[project]
+name = "f5r-termux-tools"
+version = "0.1.0"
+description = "Local-first bilingual project management and diagnostics toolkit for Termux"
+requires-python = ">=3.10"
+dependencies = []
